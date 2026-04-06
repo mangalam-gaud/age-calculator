@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANGAUD Age Calculator - Dynamic Age Calculator</title>
+    <meta name="description" content="Dynamic age calculator with precise age breakdown, live clock updates, and responsive UI for mobile and laptop.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="page-skeleton" class="page-skeleton" aria-hidden="true">
+        <div class="skeleton-panel">
+            <div class="s-line s-brand"></div>
+            <div class="s-line s-title"></div>
+            <div class="s-line s-text"></div>
+            <div class="s-grid">
+                <div class="s-card"></div>
+                <div class="s-card"></div>
+                <div class="s-card"></div>
+                <div class="s-card"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-mesh" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="orb orb-a" aria-hidden="true"></div>
+    <div class="orb orb-b" aria-hidden="true"></div>
+
+    <main id="app-root" class="app shell-reveal app-hidden">
+        <section class="hero">
+            <p class="eyebrow" data-i18n="heroEyebrow">MANGAUD Interactive Time Explorer</p>
+            <h1 data-i18n="heroTitle">MANGAUD Age Calculator</h1>
+            <p class="hero-copy" data-i18n="heroCopy">Calculate your exact age in years, months, days, all totals, and watch it update live down to milliseconds.</p>
+            <p id="system-datetime" class="system-time">System time: --</p>
+        </section>
+
+        <section class="panel input-panel" aria-labelledby="calculator-title">
+            <h2 id="calculator-title" data-i18n="calculatorTitle">Enter Date of Birth</h2>
+            <form id="age-form" novalidate aria-describedby="form-error">
+                <div class="mode-switch" role="tablist" aria-label="Date input mode">
+                    <button id="mode-date" type="button" class="mode-btn active" role="tab" aria-selected="true" data-i18n="modeDate">Date Picker</button>
+                    <button id="mode-manual" type="button" class="mode-btn" role="tab" aria-selected="false" data-i18n="modeManual">Manual</button>
+                </div>
+
+                <div id="date-group" class="input-group-block">
+                    <label for="birthdate" data-i18n="birthDateLabel">Birth date</label>
+                    <input id="birthdate" name="birthdate" type="date" autocomplete="bday">
+                    <button id="open-picker-btn" type="button" class="picker-trigger" data-i18n="openCalendar">Open Calendar</button>
+                    <p class="input-hint" data-i18n="calendarHint">If calendar does not open, switch to Manual mode.</p>
+                </div>
+
+                <div id="manual-group" class="input-group-block hidden" aria-label="Manual date input">
+                    <p class="input-hint" data-i18n="manualHint">Enter Day Month Year if picker is unavailable.</p>
+                    <div class="manual-row">
+                        <div class="manual-field">
+                            <input id="birth-day" type="number" inputmode="numeric" placeholder="DD" min="1" max="31" step="1" aria-label="Birth day" autocomplete="bday-day">
+                            <small id="error-day" class="field-error" aria-live="polite"></small>
+                        </div>
+                        <div class="manual-field">
+                            <input id="birth-month" type="number" inputmode="numeric" placeholder="MM" min="1" max="12" step="1" aria-label="Birth month" autocomplete="bday-month">
+                            <small id="error-month" class="field-error" aria-live="polite"></small>
+                        </div>
+                        <div class="manual-field">
+                            <input id="birth-year" type="number" inputmode="numeric" placeholder="YYYY" min="1900" step="1" aria-label="Birth year" autocomplete="bday-year">
+                            <small id="error-year" class="field-error" aria-live="polite"></small>
+                        </div>
+                    </div>
+                </div>
+
+                <label for="language-select" data-i18n="languageLabel">Language</label>
+                <select id="language-select" class="locale-select" aria-label="Language select">
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                </select>
+
+                <p id="form-error" role="alert" aria-live="polite" class="error-text"></p>
+
+                <div class="button-row">
+                    <button id="calc-btn" type="submit" class="btn btn-primary" data-i18n="calculate">Calculate</button>
+                    <button id="today-btn" type="button" class="btn btn-secondary" data-i18n="useToday">Use Today</button>
+                    <button id="clear-btn" type="button" class="btn btn-ghost" data-i18n="reset">Reset</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="result-panel" class="panel result-panel hidden" aria-live="polite">
+            <div class="result-head">
+                <h2 data-i18n="snapshotTitle">Your Age Snapshot</h2>
+                <p id="clock-note">Live updates are running.</p>
+            </div>
+            <div class="result-tools">
+                <button id="speak-age-btn" type="button" class="btn btn-ghost">
+                    <span class="speak-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
+                            <path d="M3 10v4h4l5 4V6L7 10H3zm12.5 2a3.5 3.5 0 0 0-2-3.15v6.3a3.5 3.5 0 0 0 2-3.15zm0-7.5v2.05A8 8 0 0 1 20 12a8 8 0 0 1-4.5 5.45v2.05A10 10 0 0 0 22 12 10 10 0 0 0 15.5 4.5z"></path>
+                        </svg>
+                    </span>
+                    <span data-i18n="speakAge">Speak Age</span>
+                </button>
+            </div>
+
+            <div class="age-cards" id="age-cards">
+                <article class="card"><p data-i18n="years">Years</p><h3 id="age-years">0</h3></article>
+                <article class="card"><p data-i18n="months">Months</p><h3 id="age-months">0</h3></article>
+                <article class="card"><p data-i18n="days">Days</p><h3 id="age-days">0</h3></article>
+                <article class="card"><p data-i18n="hours">Hours</p><h3 id="age-hours">0</h3></article>
+                <article class="card"><p data-i18n="minutes">Minutes</p><h3 id="age-minutes">0</h3></article>
+                <article class="card"><p data-i18n="seconds">Seconds</p><h3 id="age-seconds">0</h3></article>
+                <article class="card"><p data-i18n="milliseconds">Milliseconds</p><h3 id="age-ms">0</h3></article>
+            </div>
+
+            <div class="totals">
+                <h3 data-i18n="totalTimeLived">Total Time Lived</h3>
+                <div class="total-grid">
+                    <div><span id="total-months">0</span><small data-i18n="totalMonths">Total months</small></div>
+                    <div><span id="total-weeks">0</span><small data-i18n="totalWeeks">Total weeks</small></div>
+                    <div><span id="total-days">0</span><small data-i18n="totalDays">Total days</small></div>
+                    <div><span id="total-hours">0</span><small data-i18n="totalHours">Total hours</small></div>
+                    <div><span id="total-minutes">0</span><small data-i18n="totalMinutes">Total minutes</small></div>
+                    <div><span id="total-seconds">0</span><small data-i18n="totalSeconds">Total seconds</small></div>
+                </div>
+            </div>
+
+            <div class="meta-grid">
+                <article class="meta">
+                    <h4 data-i18n="nextBirthday">Next Birthday</h4>
+                    <p id="next-birthday">-</p>
+                </article>
+                <article class="meta">
+                    <h4 data-i18n="lifeProgress">Life Progress (90 yrs)</h4>
+                    <div class="progress-wrap" aria-hidden="true">
+                        <div id="life-progress" class="progress-fill"></div>
+                    </div>
+                    <p id="life-progress-label">0%</p>
+                </article>
+                <article class="meta">
+                    <h4 data-i18n="identityTitle">Age Identity</h4>
+                    <p><span data-i18n="ageStage">Age Stage</span>: <strong id="age-stage">-</strong></p>
+                    <p><span data-i18n="generation">Generation</span>: <strong id="generation-label">-</strong></p>
+                </article>
+            </div>
+        </section>
+
+        <footer class="credit" aria-label="Developer credit">
+            <p>
+                Developed by MANGAUD |
+                <a href="https://github.com/mangalam-gaud" target="_blank" rel="noopener noreferrer">github.com/mangalam-gaud</a>
+            </p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
