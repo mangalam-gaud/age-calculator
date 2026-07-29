@@ -87,7 +87,6 @@
     $.leapBadge = g('leap-badge');
     $.specialBadge = g('special-badge');
     $.downloadAge = g('download-age');
-    $.statHeartbeats = g('stat-heartbeats');
     $.fxMatrix = g('fx-matrix');
     $.fxFireworks = g('fx-fireworks');
     $.logoClickDots = null;
@@ -269,7 +268,7 @@
   }
 
   function triggerPartyMode() {
-    if (partyMode) return;
+    if (partyMode || !$.progressRing) return;
     partyMode = true;
     toast('\u{1F389} Developer Mode Activated! \u{2728}', 'success');
 
@@ -402,13 +401,18 @@
   function stopMatrixRain() {
     if (_matrixTimeout) { clearTimeout(_matrixTimeout); _matrixTimeout = null; }
     if (_matrixAnim) { cancelAnimationFrame(_matrixAnim); _matrixAnim = null; }
-    if ($.fxMatrix) { $.fxMatrix.hidden = true; }
+    if ($.fxMatrix) {
+      const ctx = $.fxMatrix.getContext('2d');
+      ctx.clearRect(0, 0, $.fxMatrix.width, $.fxMatrix.height);
+      $.fxMatrix.hidden = true;
+    }
   }
 
   // ---- Fireworks (canvas overlay) ----
 
   let _fwAnim = null;
   let _fwParticles = [];
+  let _fwInterval = null;
 
   function startFireworks() {
     if (!$.fxFireworks) return;
@@ -437,10 +441,10 @@
 
     let launches = 0;
     const maxLaunches = 8;
-    const launchInterval = setInterval(() => {
+    _fwInterval = setInterval(() => {
       burst(Math.random() * $.fxFireworks.width, Math.random() * $.fxFireworks.height * .5);
       launches++;
-      if (launches >= maxLaunches) clearInterval(launchInterval);
+      if (launches >= maxLaunches) clearInterval(_fwInterval);
     }, 400);
 
     function draw() {
@@ -470,9 +474,14 @@
   }
 
   function stopFireworks() {
+    if (_fwInterval) { clearInterval(_fwInterval); _fwInterval = null; }
     if (_fwAnim) { cancelAnimationFrame(_fwAnim); _fwAnim = null; }
     _fwParticles = [];
-    if ($.fxFireworks) $.fxFireworks.hidden = true;
+    if ($.fxFireworks) {
+      const ctx = $.fxFireworks.getContext('2d');
+      ctx.clearRect(0, 0, $.fxFireworks.width, $.fxFireworks.height);
+      $.fxFireworks.hidden = true;
+    }
   }
 
   // ---- Logo Click Spree ----
@@ -568,6 +577,7 @@
   };
 
   function renderCard(canvas, themeKey, customMsg) {
+    if (!$.ageYears) return;
     const theme = CARD_THEMES[themeKey] || CARD_THEMES.dark;
     const W = 600, H = 900;
     canvas.width = W * 2;
@@ -1027,22 +1037,20 @@
 
     const voice = pickVoice(lang);
     if (voice) utterance.voice = voice;
-    else {
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.onvoiceschanged = null;
+    else if (window.speechSynthesis.getVoices().length === 0) {
+      window.speechSynthesis.addEventListener('voiceschanged', () => {
         const v2 = pickVoice(lang);
         if (v2) utterance.voice = v2;
         window.speechSynthesis.speak(utterance);
-      };
+      }, { once: true });
+      return;
     }
 
     utterance.onstart = () => { isSpeaking = true; };
     utterance.onend = () => { isSpeaking = false; };
     utterance.onerror = () => { isSpeaking = false; };
 
-    if (window.speechSynthesis.getVoices().length > 0) {
-      window.speechSynthesis.speak(utterance);
-    }
+    window.speechSynthesis.speak(utterance);
     toast('Speaking\u2026', 'info');
   }
 
@@ -1076,6 +1084,7 @@
      ============================================================== */
 
   function animateNumber(el, target, duration) {
+    if (!el) return;
     if (typeof gsap === 'undefined') { el.textContent = target; return; }
     const obj = { val: 0 };
     gsap.to(obj, {
@@ -1136,11 +1145,13 @@
     updateCountdown(new Date());
 
     if (typeof gsap !== 'undefined') {
-      gsap.fromTo($.ageResult, { autoAlpha: 0, scale: .95, y: 30 }, { autoAlpha: 1, scale: 1, y: 0, duration: .6, ease: 'power3.out', clearProps: 'scale' });
-      animateNumber($.ageYears, diff.years, 1.8);
-      const rect = $.ageYears.getBoundingClientRect();
-      burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
-      if ($.ageYears._heartbeat) $.ageYears._heartbeat.play();
+      if ($.ageResult) gsap.fromTo($.ageResult, { autoAlpha: 0, scale: .95, y: 30 }, { autoAlpha: 1, scale: 1, y: 0, duration: .6, ease: 'power3.out', clearProps: 'scale' });
+      if ($.ageYears) {
+        animateNumber($.ageYears, diff.years, 1.8);
+        const rect = $.ageYears.getBoundingClientRect();
+        burstConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        if ($.ageYears._heartbeat) $.ageYears._heartbeat.play();
+      }
     }
     $.ageResult.hidden = false;
     $.ageEmpty.hidden = true;
@@ -1159,37 +1170,39 @@
     $.ageResult.hidden = false;
     $.ageEmpty.hidden = true;
     const age = diff.years;
-    if (!animate) $.ageYears.textContent = age;
-    $.ageMonths.textContent = diff.months;
-    $.ageDays.textContent = diff.days;
-    $.ageHours.textContent = diff.hours;
-    $.ageMinutes.textContent = diff.minutes;
-    $.ageSeconds.textContent = diff.seconds;
+    if (!animate && $.ageYears) $.ageYears.textContent = age;
+    if ($.ageMonths) $.ageMonths.textContent = diff.months;
+    if ($.ageDays) $.ageDays.textContent = diff.days;
+    if ($.ageHours) $.ageHours.textContent = diff.hours;
+    if ($.ageMinutes) $.ageMinutes.textContent = diff.minutes;
+    if ($.ageSeconds) $.ageSeconds.textContent = diff.seconds;
 
     const pct = Math.min(age / CONFIG.LIFESPAN * 100, 100);
     const circ = 314.16;
     const offset = circ - (pct / 100) * circ;
 
-    if (animate && typeof gsap !== 'undefined') {
-      gsap.to($.progressRing, { strokeDashoffset: offset, duration: 1.5, ease: 'power2.out' });
-    } else {
-      $.progressRing.setAttribute('stroke-dashoffset', offset);
+    if ($.progressRing) {
+      if (animate && typeof gsap !== 'undefined') {
+        gsap.to($.progressRing, { strokeDashoffset: offset, duration: 1.5, ease: 'power2.out' });
+      } else {
+        $.progressRing.setAttribute('stroke-dashoffset', offset);
+      }
     }
-    $.progressPct.textContent = pct.toFixed(1) + '%';
-    $.progressCaption.textContent = `Based on ${CONFIG.LIFESPAN}-year life expectancy`;
+    if ($.progressPct) $.progressPct.textContent = pct.toFixed(1) + '%';
+    if ($.progressCaption) $.progressCaption.textContent = `Based on ${CONFIG.LIFESPAN}-year life expectancy`;
 
     const totalDays = getTotalDays(dob, asof);
     const totalMin = totalDays * 24 * 60;
-    $.statHeartbeats.textContent = formatNumber(totalMin * CONFIG.HEARTBEAT_RATE);
-    $.statBreaths.textContent = formatNumber(totalMin * CONFIG.BREATH_RATE);
-    $.statOrbits.textContent = Math.floor(age);
-    $.statSleep.textContent = ((totalDays * 24 * CONFIG.SLEEP_RATIO) / (365 * 24)).toFixed(1) + ' yrs';
+    if ($.statHeartbeats) $.statHeartbeats.textContent = formatNumber(totalMin * CONFIG.HEARTBEAT_RATE);
+    if ($.statBreaths) $.statBreaths.textContent = formatNumber(totalMin * CONFIG.BREATH_RATE);
+    if ($.statOrbits) $.statOrbits.textContent = Math.floor(age);
+    if ($.statSleep) $.statSleep.textContent = ((totalDays * 24 * CONFIG.SLEEP_RATIO) / (365 * 24)).toFixed(1) + ' yrs';
 
-    $.identityStage.textContent = getLifeStage(age);
-    $.identityGeneration.textContent = getGeneration(dob.getFullYear());
-    $.identityZodiac.textContent = getZodiac(dob.getMonth(), dob.getDate());
-    $.identityChinese.textContent = getChineseZodiac(dob.getFullYear());
-    $.identityDay.textContent = getDayOfWeek(dob);
+    if ($.identityStage) $.identityStage.textContent = getLifeStage(age);
+    if ($.identityGeneration) $.identityGeneration.textContent = getGeneration(dob.getFullYear());
+    if ($.identityZodiac) $.identityZodiac.textContent = getZodiac(dob.getMonth(), dob.getDate());
+    if ($.identityChinese) $.identityChinese.textContent = getChineseZodiac(dob.getFullYear());
+    if ($.identityDay) $.identityDay.textContent = getDayOfWeek(dob);
 
     const totalDaysFloat = (asof - dob) / 86400000;
     PLANETS.forEach(p => {
@@ -1205,9 +1218,7 @@
     // Birthday detection
     const today = new Date();
     const isBirthday = dob.getMonth() === today.getMonth() && dob.getDate() === today.getDate();
-    if ($.birthdayBadge) {
-      $.birthdayBadge.hidden = !isBirthday;
-    }
+    if ($.birthdayBadge) $.birthdayBadge.hidden = !isBirthday;
     if (isBirthday) startFireworks();
 
     // Special date badges
@@ -1305,6 +1316,7 @@
     const next = new Date(y, ageData.dob.getMonth(), ageData.dob.getDate());
     if (next < now) next.setFullYear(y + 1);
 
+    if (!$.cdMonths || !$.cdDays || !$.cdHours || !$.cdMinutes || !$.cdSeconds) return;
     const diff = next - now;
     if (diff <= 0) {
       $.cdMonths.textContent = '\u{1F389}';
@@ -1642,17 +1654,17 @@
 
     // Keyboard shortcuts
     let _keyBuf = '';
-    document.addEventListener('keydown', e => {
+    let _keyHandler = e => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') { checkKonami(e.key); return; }
       checkKonami(e.key);
 
-      // "party" keyword -> party mode (no input focus needed)
-      if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' && e.key.length === 1) {
+      // "party" keyword -> party mode
+      if (e.key.length === 1) {
         _keyBuf += e.key.toLowerCase();
         if (_keyBuf.length > 10) _keyBuf = _keyBuf.slice(-10);
         if (_keyBuf.includes('party')) { _keyBuf = ''; triggerPartyMode(); }
       }
 
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       const k = e.key.toLowerCase();
       if (k === 's' && $.speakAge) { e.preventDefault(); $.speakAge.click(); }
       else if (k === 'c' && $.copyAge) { e.preventDefault(); $.copyAge.click(); }
@@ -1670,7 +1682,8 @@
         if ($.asof) $.asof.value = '';
         toast('Cleared', 'info');
       }
-    });
+    };
+    document.addEventListener('keydown', _keyHandler);
   }
 
   /* ==============================================================
