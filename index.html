@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mangaud — a precision age calculator. Beautiful, accurate, insightful.">
+  <meta name="theme-color" content="#0C0A09">
+  <meta name="color-scheme" content="dark light">
+  <title>Mangaud — Age Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+  <!-- Skip link -->
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Navigation -->
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand" aria-label="Mangaud — back to top">
+        <svg class="nav-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="navGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#10B981"/>
+              <stop offset="100%" stop-color="#FBBF24"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="7" fill="url(#navGrad)"/>
+          <text x="16" y="22.5" font-family="system-ui,sans-serif" font-size="15" font-weight="800" text-anchor="middle" fill="#0A0807" letter-spacing="-.5">MG</text>
+        </svg>
+        <span class="nav-name">Mangaud</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#calculator" class="nav-link" data-section="calculator">Calculator</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="nav-theme" id="theme-toggle" type="button" aria-label="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="nav-mobile-toggle" id="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span class="hamburger"><span></span></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav-mobile" id="mobile-menu" role="dialog" aria-label="Navigation" hidden>
+      <nav class="nav-mobile-links">
+        <a href="#calculator" class="nav-mobile-link" data-section="calculator">Calculator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section id="hero" class="hero" aria-label="Mangaud introduction">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+        </div>
+        <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-body">
+        <div class="hero-text">
+          <span class="hero-badge" data-anim="fade">Precision Life Analytics</span>
+          <h1 class="hero-title" data-anim="fade">
+            Your exact age.<br>
+            <span class="gradient">Your life in numbers.</span>
+          </h1>
+          <p class="hero-desc" data-anim="fade">
+            Calculate your precise age down to the second — all in one elegant experience.
+          </p>
+          <div class="hero-actions" data-anim="fade">
+            <a href="#calculator" class="btn btn-primary">Calculate my age</a>
+          </div>
+        </div>
+        <div class="hero-card" data-anim="slide">
+          <div class="hero-card-header">
+            <span class="hero-card-title">Quick calculate</span>
+            <span class="hero-card-badge">Live</span>
+          </div>
+          <form class="hero-card-form" id="quick-form">
+            <input type="date" id="quick-dob" class="hero-card-input" required aria-label="Your date of birth" autocomplete="bday">
+            <button type="submit" class="btn btn-primary btn-block">Calculate</button>
+          </form>
+          <div class="hero-card-result" id="quick-result" aria-live="polite" hidden>
+            <span class="hero-card-age" id="quick-age">0</span>
+            <span class="hero-card-label" id="quick-label">Enter your birth date</span>
+            <button class="btn btn-primary btn-block quick-details" id="quick-details" type="button">See full details &darr;</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-indicator" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 13l5 5 5-5M7 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section id="calculator" class="section" aria-labelledby="calc-title">
+      <div class="sec-header" data-anim="fade">
+        <span class="sec-tag">Tool</span>
+        <h2 id="calc-title" class="sec-title">Age Calculator</h2>
+        <p class="sec-desc">Your birth date and an optional reference date</p>
+      </div>
+      <div class="tool-wrap" data-anim="slide">
+        <div class="tool-panel">
+          <form class="tool-form" id="age-form" novalidate>
+            <div class="field">
+              <label for="user-name" class="field-label">Your name <span class="opt">(optional)</span></label>
+              <div class="field-input">
+                <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="user-name" name="user-name" class="input" placeholder="e.g. Alex" autocomplete="name">
+              </div>
+            </div>
+            <div class="field">
+              <label for="dob" class="field-label">Date of birth <span class="req">*</span></label>
+              <div class="field-input">
+                <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <input type="date" id="dob" name="dob" class="input" required autocomplete="bday">
+              </div>
+            </div>
+            <div class="field">
+              <label for="asof" class="field-label">Reference date <span class="opt">(optional)</span></label>
+              <div class="field-input">
+                <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <input type="date" id="asof" name="asof" class="input" autocomplete="off">
+              </div>
+              <span class="field-hint">Defaults to today. Past or future dates work.</span>
+            </div>
+            <div class="field-actions">
+              <button type="submit" class="btn btn-primary btn-block" id="calc-submit">Calculate age</button>
+              <button type="button" class="btn btn-secondary btn-block" id="calc-today">Reset to today</button>
+            </div>
+          </form>
+        </div>
+        <div class="tool-result" aria-live="polite">
+          <div class="result" id="age-result" hidden>
+            <div class="result-head">
+              <div class="result-head-left">
+                <h3 class="result-title">Your exact age</h3>
+                <span class="result-badge" id="birthday-badge" hidden>&#x1F389; Happy Birthday!</span>
+                <span class="result-badge result-badge--leap" id="leap-badge" hidden>&#x1F986; Leap Year Born!</span>
+                <span class="result-badge result-badge--special" id="special-badge" hidden></span>
+              </div>
+              <div class="result-tools">
+                <span class="kbd-hint" tabindex="0" title="Keyboard shortcuts" aria-label="Keyboard shortcuts: S Speak, C Copy, Esc Clear">&#x2328;</span>
+                <div class="voice-langs" id="voice-langs">
+                  <label class="voice-lang"><input type="radio" name="voice-lang" value="en" checked><span>EN</span></label>
+                  <label class="voice-lang"><input type="radio" name="voice-lang" value="hi"><span>HI</span></label>
+                  <label class="voice-lang"><input type="radio" name="voice-lang" value="mr"><span>MR</span></label>
+                  <label class="voice-lang"><input type="radio" name="voice-lang" value="awa"><span>AWA</span></label>
+                </div>
+                <button class="btn-ico" id="speak-age" type="button" aria-label="Speak age aloud">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+                <button class="btn-ico" id="copy-age" type="button" aria-label="Copy age to clipboard">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button class="btn-ico" id="download-age" type="button" aria-label="Download age card as image">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="age-hero">
+              <span class="age-number" id="age-years">0</span>
+              <span class="age-unit">years</span>
+            </div>
+            <div class="age-seconds" id="age-seconds" aria-live="polite">
+              <span class="secs-number" id="total-seconds">0</span>
+              <span class="secs-label">seconds alive</span>
+            </div>
+            <div class="age-breakdown" id="age-breakdown">
+              <div class="ab-item"><span class="ab-value" id="age-months">0</span><span class="ab-label">Months</span></div>
+              <div class="ab-item"><span class="ab-value" id="age-days">0</span><span class="ab-label">Days</span></div>
+              <div class="ab-item"><span class="ab-value" id="age-hours">0</span><span class="ab-label">Hours</span></div>
+              <div class="ab-item"><span class="ab-value" id="age-minutes">0</span><span class="ab-label">Minutes</span></div>
+              <div class="ab-item"><span class="ab-value" id="age-seconds">0</span><span class="ab-label">Seconds</span></div>
+            </div>
+            <div class="age-ring" data-anim="ring">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#F97316"/>
+                      <stop offset="100%" stop-color="#FBBF24"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="6"/>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" id="progress-ring" style="transform:rotate(-90deg);transform-origin:60px 60px"/>
+                </svg>
+                <div class="ring-label">
+                  <span class="ring-pct" id="progress-pct">0%</span>
+                  <span class="ring-sub">Life progress</span>
+                </div>
+              </div>
+              <p class="ring-caption" id="progress-caption">Based on 80-year life expectancy</p>
+            </div>
+            <div class="age-stats" data-anim="stagger">
+              <div class="stat-card"><span class="stat-emoji">&#x1FAC0;</span><span class="stat-num" id="stat-heartbeats">—</span><span class="stat-lbl">Heartbeats</span></div>
+              <div class="stat-card"><span class="stat-emoji">&#x1FAC1;</span><span class="stat-num" id="stat-breaths">—</span><span class="stat-lbl">Breaths</span></div>
+              <div class="stat-card"><span class="stat-emoji">&#x1F30D;</span><span class="stat-num" id="stat-orbits">—</span><span class="stat-lbl">Earth orbits</span></div>
+              <div class="stat-card"><span class="stat-emoji">&#x1F634;</span><span class="stat-num" id="stat-sleep">—</span><span class="stat-lbl">Years sleeping</span></div>
+            </div>
+            <div class="age-ids" data-anim="stagger">
+              <div class="id-card"><span class="id-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="id-lbl">Life stage</span><span class="id-val" id="identity-stage">—</span></div>
+              <div class="id-card"><span class="id-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span class="id-lbl">Generation</span><span class="id-val" id="identity-generation">—</span></div>
+              <div class="id-card"><span class="id-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="id-lbl">Zodiac</span><span class="id-val" id="identity-zodiac">—</span></div>
+              <div class="id-card"><span class="id-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span><span class="id-lbl">Chinese zodiac</span><span class="id-val" id="identity-chinese">—</span></div>
+              <div class="id-card"><span class="id-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="12" cy="16" r="2"/></svg></span><span class="id-lbl">Born on</span><span class="id-val" id="identity-day">—</span></div>
+            </div>
+            <div class="age-planets" data-anim="stagger">
+              <div class="planets-head">
+                <h4 class="planets-title">Your age across the Solar System</h4>
+                <p class="planets-sub">How old would you be on another world?</p>
+              </div>
+              <div class="planets-grid" id="planets-grid">
+                <div class="planet-card"><span class="planet-dot" style="background:#9E9E9E">ME</span><span class="planet-name">Mercury</span><span class="planet-val" id="planet-mercury">—</span><span class="planet-orb">88 day orbit</span></div>
+                <div class="planet-card"><span class="planet-dot" style="background:#FFD54F">VE</span><span class="planet-name">Venus</span><span class="planet-val" id="planet-venus">—</span><span class="planet-orb">225 day orbit</span></div>
+                <div class="planet-card"><span class="planet-dot" style="background:#4CAF50">EA</span><span class="planet-name">Earth</span><span class="planet-val" id="planet-earth">—</span><span class="planet-orb">365 day orbit</span></div>
+                <div class="planet-card"><span class="planet-dot" style="background:#E57373">MA</span><span class="planet-name">Mars</span><span class="planet-val" id="planet-mars">—</span><span class="planet-orb">687 day orbit</span></div>
+                <div class="planet-card"><span class="planet-dot" style="background:#FFB74D">JU</span><span class="planet-name">Jupiter</span><span class="planet-val" id="planet-jupiter">—</span><span class="planet-orb">12 year orbit</span></div>
+                <div class="planet-card"><span class="planet-dot" style="background:#D4A574">SA</span><span class="planet-name">Saturn</span><span class="planet-val" id="planet-saturn">—</span><span class="planet-orb">29 year orbit</span></div>
+                <div class="planet-card"><span class="planet-dot" style="background:#80DEEA">UR</span><span class="planet-name">Uranus</span><span class="planet-val" id="planet-uranus">—</span><span class="planet-orb">84 year orbit</span></div>
+                <div class="planet-card"><span class="planet-dot" style="background:#5C6BC0">NE</span><span class="planet-name">Neptune</span><span class="planet-val" id="planet-neptune">—</span><span class="planet-orb">165 year orbit</span></div>
+              </div>
+            </div>
+            <div class="age-milestones" data-anim="fade">
+              <h4 class="ms-title">Life milestones</h4>
+              <div class="ms-grid">
+                <div class="ms-card ms-past">
+                  <span class="ms-emoji">&#x1F382;</span>
+                  <span class="ms-lbl">Past milestone</span>
+                  <span class="ms-val" id="ms-past-val">—</span>
+                  <span class="ms-date" id="ms-past-date"></span>
+                </div>
+                <div class="ms-card ms-next">
+                  <span class="ms-emoji">&#x1F3AF;</span>
+                  <span class="ms-lbl">Next milestone</span>
+                  <span class="ms-val" id="ms-next-val">—</span>
+                  <span class="ms-date" id="ms-next-date"></span>
+                </div>
+              </div>
+            </div>
+            <div class="age-countdown">
+              <h4 class="countdown-title">Next birthday</h4>
+              <div class="countdown-grid" id="countdown-grid">
+                <div class="cd-item"><span class="cd-num" id="cd-months">0</span><span class="cd-lbl">Months</span></div>
+                <div class="cd-item"><span class="cd-num" id="cd-days">0</span><span class="cd-lbl">Days</span></div>
+                <div class="cd-item"><span class="cd-num" id="cd-hours">0</span><span class="cd-lbl">Hours</span></div>
+                <div class="cd-item"><span class="cd-num" id="cd-minutes">0</span><span class="cd-lbl">Minutes</span></div>
+                <div class="cd-item"><span class="cd-num" id="cd-seconds">0</span><span class="cd-lbl">Seconds</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="empty" id="age-empty">
+            <div class="empty-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <h3 class="empty-title">Ready to calculate?</h3>
+            <p class="empty-desc">Enter your date of birth on the left to see your precise age, life statistics, and more.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg class="footer-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="ftGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#10B981"/>
+              <stop offset="100%" stop-color="#FBBF24"/>
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="7" fill="url(#ftGrad)"/>
+          <text x="16" y="22.5" font-family="system-ui,sans-serif" font-size="15" font-weight="800" text-anchor="middle" fill="#0A0807" letter-spacing="-.5">MG</text>
+        </svg>
+        <span class="footer-name">Mangaud</span>
+      </div>
+      <p class="footer-tagline">Precision life analytics, beautifully crafted.</p>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year"></span> Mangaud</span>
+        <a href="https://github.com/mangalam-gaud" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>Made with precision</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-label="Notifications"></div>
+
+  <!-- Easter Egg canvases -->
+  <canvas id="fx-matrix" class="fx-overlay" hidden></canvas>
+  <canvas id="fx-fireworks" class="fx-overlay" hidden></canvas>
+
+  <!-- Card Preview Modal -->
+  <div class="card-modal-overlay" id="card-modal" hidden>
+    <div class="card-modal">
+      <div class="card-modal-header">
+        <span class="card-modal-title">Your Age Card</span>
+        <button class="card-modal-close" id="card-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="card-modal-body">
+        <div class="card-preview-wrap">
+          <canvas id="card-preview-canvas" width="1200" height="1800"></canvas>
+        </div>
+        <div class="card-modal-sidebar">
+          <label class="card-msg-label">Personal message</label>
+          <textarea class="card-msg-input" id="card-message" rows="3" placeholder="Add a personal message…" maxlength="80"></textarea>
+          <span class="card-msg-count" id="card-msg-count">0 / 80</span>
+
+          <div class="card-themes">
+            <span class="card-msg-label">Theme</span>
+            <div class="card-theme-options" id="card-theme-options">
+              <button class="card-theme-btn is-active" data-theme="dark" style="background:#0C0A09" aria-label="Dark theme"></button>
+              <button class="card-theme-btn" data-theme="midnight" style="background:#0F172A" aria-label="Midnight theme"></button>
+              <button class="card-theme-btn" data-theme="charcoal" style="background:#1C1917" aria-label="Charcoal theme"></button>
+              <button class="card-theme-btn" data-theme="slate" style="background:#1E293B" aria-label="Slate theme"></button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="card-download" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PNG
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
